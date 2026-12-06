@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2c">
+<meta name="description" content="Find practical side hustles and plan your extra income with SideKick.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SideKick — Make extra money</title>
+<style>
+:root{--navy:#101a2c;--navy2:#182741;--green:#b7f36b;--ink:#172238;--muted:#667085;--bg:#f4f7fb;--white:#fff;--line:#e7ebf1;--orange:#ffb86b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:500px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:90px}
+header{background:var(--navy);color:white;padding:24px 20px 25px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--green)}.pill{font-size:11px;color:var(--green);border:1px solid #486044;padding:6px 10px;border-radius:30px}
+.hello{margin-top:26px;font-size:14px;color:#b8c4d7}.hero{font-size:29px;line-height:1.13;font-weight:850;letter-spacing:-1px;margin:7px 0 10px;max-width:350px}.hero em{font-style:normal;color:var(--green)}.sub{font-size:13px;color:#c1ccdc;line-height:1.5}
+.earnbox{display:flex;gap:10px;margin-top:20px}.earnbox>div{background:#1c2d49;border:1px solid #30415d;border-radius:14px;padding:12px;flex:1}.earnbox small{display:block;color:#b8c4d7;font-size:11px}.earnbox strong{display:block;font-size:18px;margin-top:4px}
+main{padding:20px}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:4px 0 12px}.sectionhead h2{font-size:18px;margin:0;letter-spacing:-.4px}.muted{font-size:12px;color:var(--muted)}.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 13px}.filter{border:1px solid var(--line);background:white;color:#475467;border-radius:22px;padding:8px 12px;font-size:12px;white-space:nowrap}.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+.cards{display:grid;gap:11px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #16233b08}.cardtop{display:flex;gap:12px;align-items:center}.emoji{width:45px;height:45px;border-radius:13px;background:#eef5e7;display:grid;place-items:center;font-size:23px;flex-shrink:0}.card h3{margin:0;font-size:15px}.card p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.4}.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tag{font-size:10px;background:#f1f4f8;padding:5px 8px;border-radius:20px;color:#526071}.potential{margin-left:auto;text-align:right;min-width:80px}.potential strong{display:block;color:#237a3a;font-size:15px}.potential small{font-size:10px;color:var(--muted)}.cardactions{display:flex;gap:8px;margin-top:13px}.btn{border:0;border-radius:11px;padding:10px 13px;font-weight:700;font-size:12px}.btn.primary{background:var(--navy);color:white;flex:1}.btn.soft{background:#eef2f7;color:#344054}.btn.green{background:var(--green);color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:20px}.panel h2{font-size:17px;margin:0 0 5px}.panel p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 13px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:11px;color:#667085;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #dce2eb;border-radius:10px;padding:10px;background:white;color:var(--ink)}.result{background:#f0f8e9;border-radius:12px;padding:12px;margin-top:12px}.result small{font-size:11px;color:#526b42}.result strong{display:block;font-size:23px;color:#25633a;margin-top:3px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(500px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:transparent;color:#7b8798;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:60px}.nav b{font-size:19px;font-weight:500}.nav.active{color:var(--navy);font-weight:800}
+.view{display:none}.view.active{display:block}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+.detail{position:fixed;inset:0;background:#101a2c88;z-index:10;display:none;align-items:end;justify-content:center}.detail.show{display:flex}.sheet{background:white;border-radius:22px 22px 0 0;width:min(500px,100%);padding:22px 20px calc(25px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.sheet h2{margin:0 0 8px}.sheet p,.sheet li{font-size:13px;line-height:1.55;color:#536174}.sheet ol{padding-left:20px}.close{float:right;border:0;background:#eef2f7;border-radius:50%;width:32px;height:32px}
+.notice{font-size:10px;color:#8490a0;text-align:center;line-height:1.5;margin:18px 4px}
+@media(min-width:520px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 12px 50px #14223a16}.bottom{bottom:18px;border-radius:0 0 24px 24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div class="brand">side<span>kick</span> ✦</div><div class="pill">YOUR EXTRA-INCOME TOOLKIT</div></div>
+ <div class="hello">A little plan. A little progress.</div>
+ <div class="hero">Your next money-making idea is <em>closer than you think.</em></div>
+ <div class="sub">Explore realistic ways to earn extra money, then turn one idea into a simple plan.</div>
+ <div class="earnbox"><div><small>Ideas to explore</small><strong id="ideaCount">8</strong></div><div><small>Your saved ideas</small><strong id="savedCount">0</strong></div><div><small>Start-up cost</small><strong>From £0</strong></div></div>
+</header>
+<main>
+<section id="discover" class="view active">
+ <div class="sectionhead"><h2>Find your side hustle</h2><span class="muted">Pick one to explore</span></div>
+ <div class="filters" id="filters">
+ <button class="filter active" data-filter="All">All ideas</button><button class="filter" data-filter="£0 start">£0 to start</button><button class="filter" data-filter="Online">Online</button><button class="filter" data-filter="Local">Local</button><button class="filter" data-filter="Flexible">Flexible</button>
+ </div>
+ <div class="cards" id="cards"></div>
+ <div class="panel">
+  <h2>💡 Work out your target</h2><p>See what a weekly earning goal could look like. These are planning calculations, not guaranteed earnings.</p>
+  <div class="formrow"><div class="field"><label>Weekly target (£)</label><input id="target" type="number" min="1" value="100"></div><div class="field"><label>Hours available per week</label><input id="hours" type="number" min="1" value="5"></div></div>
+  <div class="result"><small>Average amount needed per hour</small><strong id="hourly">£20.00/hour</strong></div>
+ </div>
+ <p class="notice">Earnings depend on demand, effort, costs, skills and local rules. Always check tax, insurance and platform terms before starting.</p>
+</section>
+<section id="saved" class="view">
+ <div class="sectionhead"><h2>Your saved ideas</h2><span class="muted">Your shortlist</span></div><div id="savedCards" class="cards"></div>
+</section>
+<section id="plan" class="view">
+ <div class="sectionhead"><h2>Your 7-day starter plan</h2><span class="muted">One small step at a time</span></div>
+ <div class="panel"><h2>🚀 Start small, build momentum</h2><p>Choose one idea from Discover and use this simple checklist to get moving.</p>
+ <div id="tasks"></div></div>
+ <div class="panel"><h2>Keep it realistic</h2><p>Before spending money, test whether people actually want what you offer. Start with a small experiment and track income minus expenses.</p></div>
+</section>
+<section id="premium" class="view">
+ <div class="panel" style="background:#101a2c;color:white;border:0;padding:20px">
+ <div style="font-size:12px;color:#b7f36b;font-weight:800">SIDEKICK PREMIUM</div><h2 style="font-size:24px;margin:12px 0;color:white">More tools. Bigger possibilities.</h2><p style="color:#c1ccdc">Keep using SideKick for free, or upgrade when you want extra support to grow your side hustle.</p>
+ <div style="background:#1c2d49;border:1px solid #344663;border-radius:15px;padding:15px;margin:16px 0">
+  <div style="font-size:12px;color:#b7f36b;font-weight:800">PROPOSED MONTHLY PLAN</div><div style="font-size:31px;font-weight:850;margin:4px 0">£4.99 <span style="font-size:13px;font-weight:500;color:#c1ccdc">/ month</span></div>
+  <div style="font-size:12px;color:#c1ccdc">Price to test with customers — not yet available to purchase.</div>
+ </div>
+ <ul style="padding-left:19px;color:#eef3fb;font-size:13px;line-height:1.9">
+  <li>Exclusive step-by-step money-making guides</li><li>Personalised side-hustle business plans</li><li>Advanced earnings and pricing calculators</li><li>Downloadable business templates</li><li>Marketing and advertising guides</li><li>Detailed weekly action plans</li><li>Extra premium ideas and resources</li>
+ </ul>
+ <button class="btn green" onclick="alert('SideKick Premium is planned but payments are not set up yet. You can keep using the free features for now.')">Premium — coming soon</button>
+ </div>
+ <div class="panel"><h2>Free means free</h2><p>Browse ideas, save favourites, use the earnings calculator and follow the basic starter plan without paying.</p></div>
+ <p class="notice">This prototype does not take payments, create subscriptions or collect personal details. The £4.99 price is a proposal and can be changed after testing with users.</p>
+</section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-view="discover"><b>⌕</b>Discover</button>
+ <button class="nav" data-view="saved"><b>♡</b>Saved</button>
+ <button class="nav" data-view="plan"><b>✓</b>My plan</button>
+ <button class="nav" data-view="premium"><b>✦</b>Plus</button>
+</nav>
+</div>
+<div class="detail" id="detail" onclick="if(event.target.id==='detail')closeDetail()"><div class="sheet"><button class="close" onclick="closeDetail()">×</button><div id="detailContent"></div></div></div>
+<script>
+const ideas=[
+{id:1,name:"Sell items you no longer use",emoji:"📦",desc:"List clothes, books or household items on a resale marketplace.",range:"Varies by items sold",cost:"£0 start",kind:"Online",time:"1–3 hrs/week",steps:["Choose 5–10 items in good condition.","Take clear photos in daylight.","Check similar listings and set fair prices.","Write honest descriptions and arrange safe collection or postage."]},
+{id:2,name:"Offer dog walking",emoji:"🐕",desc:"Help local owners with walks and reliable pet care.",range:"Set a local rate",cost:"£0 start",kind:"Local",time:"Flexible",steps:["Ask people you know if they need help.","Decide your service area and availability.","Agree expectations and emergency contacts.","Check insurance and any local requirements."]},
+{id:3,name:"Create digital templates",emoji:"🗂️",desc:"Make simple planners, checklists or budget sheets to sell online.",range:"Depends on sales and pricing",cost:"£0 start",kind:"Online",time:"2–5 hrs/week",steps:["Choose one specific problem to solve.","Make a simple original template.","Show preview images and explain what is included.","Test interest before paying for promotion."]},
+{id:4,name:"Clean cars locally",emoji:"🚗",desc:"Offer a basic interior tidy or wash using suitable supplies.",range:"Set a local rate",cost:"Low cost",kind:"Local",time:"Flexible",steps:["Ask potential customers what service they want.","Price supplies and travel before quoting.","Start with people you know and get permission for photos.","Check insurance and safe product use."]},
+{id:5,name:"Freelance a skill",emoji:"💻",desc:"Offer writing, proofreading, design or admin help if you have the skills.",range:"Depends on skill and clients",cost:"£0 start",kind:"Online",time:"Flexible",steps:["Pick one service you can deliver confidently.","Create two sample pieces of work.","Write a clear offer and price structure.","Contact suitable clients and agree scope in writing."]},
+{id:6,name:"Tutor a subject",emoji:"📚",desc:"Help learners with a subject or skill you know well.",range:"Set a fair hourly rate",cost:"£0 start",kind:"Online",time:"1–4 hrs/week",steps:["Choose a subject and learner level.","Prepare a short sample lesson.","Decide whether to teach online or locally.","Check safeguarding requirements where relevant."]},
+{id:7,name:"Garden help",emoji:"🌱",desc:"Offer weeding, watering or basic garden tidy-ups in your area.",range:"Set a local rate",cost:"Low cost",kind:"Local",time:"Weekend-friendly",steps:["List the jobs you can safely do.","Check what tools are needed and who supplies them.","Offer a clear fixed-price first job.","Agree access, waste handling and payment in advance."]},
+{id:8,name:"Make simple social posts",emoji:"📱",desc:"Help a small business prepare basic posts and captions.",range:"Depends on package",cost:"£0 start",kind:"Online",time:"2–4 hrs/week",steps:["Choose a type of business to help.","Create a few original sample posts.","Offer a small starter package with clear limits.","Agree approval, revisions and usage rights."]}
+];
+let saved=JSON.parse(localStorage.getItem("sk_saved")||"[]");
+let filter="All",activeIdea=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("sk_saved",JSON.stringify(saved));$("savedCount").textContent=saved.length}
+function card(i){return `<article class="card"><div class="cardtop"><div class="emoji">${i.emoji}</div><div style="flex:1"><h3>${i.name}</h3><p>${i.desc}</p></div><div class="potential"><strong>${i.cost}</strong><small>start-up</small></div></div><div class="tagrow"><span class="tag">${i.kind}</span><span class="tag">${i.time}</span><span class="tag">${i.range}</span></div><div class="cardactions"><button class="btn primary" onclick="openDetail(${i.id})">View starter steps</button><button class="btn soft" onclick="toggleSave(${i.id})">${saved.includes(i.id)?"♥ Saved":"♡ Save"}</button></div></article>`}
+function render(){let list=ideas.filter(i=>filter==="All"||(filter==="£0 start"&&i.cost==="£0 start")||i.kind===filter||(filter==="Flexible"&&i.time.toLowerCase().includes("flex")));$("cards").innerHTML=list.map(card).join("");$("ideaCount").textContent=ideas.length;$("savedCount").textContent=saved.length;$("savedCards").innerHTML=saved.length?ideas.filter(i=>saved.includes(i.id)).map(card).join(""):'<div class="empty">No saved ideas yet. Tap ♡ on an idea you like.</div>'}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];save();render()}
+function openDetail(id){activeIdea=ideas.find(i=>i.id===id);$("detailContent").innerHTML=`<div style="font-size:34px">${activeIdea.emoji}</div><h2>${activeIdea.name}</h2><p>${activeIdea.desc}</p><p><b>Potential:</b> ${activeIdea.range}<br><b>Start-up:</b> ${activeIdea.cost}</p><h3>First steps</h3><ol>${activeIdea.steps.map(s=>`<li>${s}</li>`).join("")}</ol><button class="btn primary" style="width:100%;margin-top:10px" onclick="toggleSave(${id});closeDetail()"> ${saved.includes(id)?"Remove from saved":"Save this idea"} </button>`;$("detail").classList.add("show")}
+function closeDetail(){$("detail").classList.remove("show")}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$(b.dataset.view).classList.add("active");if(b.dataset.view==="saved")render()}));
+function calc(){let t=Math.max(0,Number($("target").value)||0),h=Math.max(0,Number($("hours").value)||0);$("hourly").textContent=h?(t/h).toLocaleString("en-GB",{style:"currency",currency:"GBP"})+"/hour":"Add available hours"}
+$("target").addEventListener("input",calc);$("hours").addEventListener("input",calc);
+const taskLabels=["Choose one idea that suits your time and skills.","Check whether people want the product or service.","Work out costs, pricing and any legal or insurance needs.","Prepare a simple example or description of your offer.","Tell a few suitable people about your offer.","Complete a small test and ask for feedback.","Review what worked and decide your next step."];
+$("tasks").innerHTML=taskLabels.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #edf0f4;font-size:13px"><input type="checkbox" style="margin-top:2px;accent-color:#4b8d35"> <span><b>Day ${i+1}</b> — ${t}</span></label>`).join("");
+render();calc();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
