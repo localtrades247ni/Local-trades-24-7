@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Trades 24/7 Registration</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:24px 16px;font:16px/1.5 Helvetica,Arial,sans-serif;color:#444;background:#fff}main{max-width:560px;margin:auto}h1{font-size:24px;line-height:1.25;color:#222}label{display:block;font-weight:700;margin-top:20px}input{display:block;width:100%;min-height:44px;border:1px solid #777;border-radius:2px;padding:10px;font:inherit;color:#222;background:#fff}button{font:700 16px Helvetica,Arial,sans-serif;min-height:48px;padding:12px 24px;border:0;border-radius:5px;background:#1155CC;color:#fff;margin-top:20px;cursor:pointer}input:focus-visible,button:focus-visible{outline:3px solid #1155CC;outline-offset:3px}#error{color:#a00}#success:focus{outline:none}</style></head>
+<body><main><h1>Local Trades 24/7 Registration Form</h1><p>Please complete this form to register your business with Local Trades 24/7. We will contact you about your listing and the 5% commission arrangement.</p>
+<form id="registration"><label for="business">Business name</label><input id="business" name="business" type="text" maxlength="250" autocomplete="organization" required>
+<label for="contact">Contact name</label><input id="contact" name="contact" type="text" maxlength="250" autocomplete="name" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="250" autocomplete="email" required>
+<label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" maxlength="250" autocomplete="tel" >
+<label for="trade">Trade</label><input id="trade" name="trade" type="text" maxlength="250"  required>
+<label for="area">Town or postcode</label><input id="area" name="area" type="text" maxlength="250"  required>
+<p>By submitting this form, you agree that Local Trades 24/7 can use your business and contact details to process your registration and contact you about your listing.</p><p>This registration does not sign you up for marketing emails or texts.</p>
+<p id="error" role="alert"></p><button type="submit" id="submit">Register My Business</button></form>
+<section id="success" hidden tabindex="-1"><h2>Registration received</h2><p>We’ll contact you about your listing and the 5% commission arrangement.</p></section></main>
+<script>
+const form = document.getElementById('registration');
+const button = document.getElementById('submit');
+let busy = false;
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  const values = Object.fromEntries([...new FormData(form)].map(([k,v]) => [k,String(v).trim()]));
+  for (const input of form.querySelectorAll('input[required]')) {
+    if (!values[input.name]) { document.getElementById('error').textContent='Complete '+input.labels[0].textContent.toLowerCase()+'.'; input.focus(); return; }
+  }
+  busy = true;
+  button.setAttribute('aria-disabled','true');
+  button.textContent = 'Sending registration…';
+  document.getElementById('error').textContent = '';
+  const properties = {
+    'Registration Contact Name': values.contact,
+    'Registration Trade': values.trade,
+    'Registration Town or Postcode': values.area,
+    'Tradesperson Registration Status': 'Received',
+    'Tradesperson Registration Submitted At': new Date().toISOString(),
+    'Tradesperson Registration Source': 'Local Trades 24/7 website'
+  };
+  if (values.phone) properties['Registration Contact Phone'] = values.phone;
+  try {
+    // Profile updates only. Never call the subscriptions endpoint here.
+    // Existing marketing consent is left unchanged.
+    const response = await fetch('https://a.klaviyo.com/client/profiles?company_id=WRCf3f', {
+      method:'POST',
+      headers:{'content-type':'application/vnd.api+json','accept':'application/vnd.api+json','revision':'2026-10-15'},
+      body: JSON.stringify({data:{type:'profile',attributes:{email:values.email,organization:values.business,properties}}})
+    });
+    if (!response.ok) throw new Error('Registration request failed');
+    form.hidden = true;
+    const success = document.getElementById('success');
+    success.hidden = false;
+    success.focus();
+  } catch (error) {
+    document.getElementById('error').textContent = 'Your registration could not be confirmed. Check your connection and try again. If this continues, contact Local Trades 24/7.';
+  } finally {
+    busy = false;
+    button.removeAttribute('aria-disabled');
+    button.textContent = 'Register My Business';
+  }
+});
+</script></body></html>
